@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register the Course</title>
+    <style>
+
+        /* ---------------- GLOBAL ---------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+
+            /* Animated gradient background */
+            background: linear-gradient(-45deg, #1a1f3b, #2d3570, #4856e0, #6f7aff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles in the background */
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: floatUp 10s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh); opacity: 0; }
+            to   { transform: translateY(-10vh); opacity: 1; }
+        }
+
+        /* Cursor circle */
+        .cursor-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00eaff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+            transition: 0.06s linear;
+            z-index: 100;
+        }
+
+        /* ---------------- LEFT CONTENT ---------------- */
+        .left-box {
+            width: 50%;
+            color: white;
+            padding: 40px;
+            animation: fadeIn 1.8s ease;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .left-box h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .left-box p {
+            font-size: 18px;
+            opacity: 0.9;
+            line-height: 1.5;
+            max-width: 480px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        /* Soft glows */
+        .glow {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            filter: blur(150px);
+            opacity: 0.45;
+            transition: transform 0.15s ease-out;
+            z-index: 0;
+        }
+
+        .glow:nth-child(1) { background: #6f7aff; top: 5%; left: 15%; }
+        .glow:nth-child(2) { background: #3b8dff; bottom: 10%; right: 20%; }
+
+        /* ---------------- RIGHT FORM ---------------- */
+        .form-box {
+            width: 40%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            animation: slideIn 1.3s ease;
+            z-index: 1;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffffff;
+            font-size: 26px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            position: relative;
+            padding-right: 40px;
+            background-image: linear-gradient(45deg, transparent 50%, white 50%), 
+                              linear-gradient(135deg, white 50%, transparent 50%);
+            background-position: calc(100% - 20px) calc(1em + 2px), calc(100% - 15px) calc(1em + 2px);
+            background-size: 5px 5px;
+            background-repeat: no-repeat;
+            transition: 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        select option {
+            background: rgba(30,30,50,0.95);
+            color: white;
+            padding: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6f7aff, #4856e0);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 900px) {
+            body { flex-direction: column; height: auto; }
+            .left-box, .form-box { width: 100%; text-align: center; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Glows -->
+    <div class="glow"></div>
+    <div class="glow"></div>
+
+    <!-- Cursor Circle -->
+    <div class="cursor-circle"></div>
+
+    <!-- LEFT CONTENT -->
+    <div class="left-box">
+        <h1>Kickstart Your Career Today</h1>
+        <p>
+            Begin your learning journey with the course that matches your goals. 
+            Fill in your details and get started immediately.
+        </p>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="form-box">
+        <h2>Registration Form</h2>
+
+        <form action="http://localhost:8080/Course/registration" method="post">
+
+            <label>Enter Your Name</label>
+            <input type="text" name="name" required>
+
+            <label>Enter Your Email</label>
+            <input type="email" name="email" required>
+
+            <label>Select the Course</label>
+            <select name="coursename" required>
+                <option value="Java">Java</option>
+                <option value="Python">Python</option>
+                <option value="Embedded">Embedded</option>
+                <option value="AI & ML">AI & ML</option>
+                <option value="React js">React js</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+<script>
+/* ------- Cursor Animation & Floating Particles -------- */
+
+// Cursor circle movement
+const cursor = document.querySelector('.cursor-circle');
+document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.pageX + 'px';
+    cursor.style.top = e.pageY + 'px';
+});
+
+// Glow elements movement
+const glows = document.querySelectorAll(".glow");
+document.addEventListener("mousemove", (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    glows[0].style.transform = `translate(${x}px, ${y}px)`;
+    glows[1].style.transform = `translate(${-x}px, ${-y}px)`;
+});
+
+// Generate floating particles dynamically
+for (let i = 0; i < 35; i++) {
+    let p = document.createElement("div");
+    p.classList.add("particle");
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.width = p.style.height = 4 + Math.random() * 6 + "px";
+    p.style.animationDuration = 6 + Math.random() * 6 + "s";
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>

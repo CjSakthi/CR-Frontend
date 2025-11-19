@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Courses</title>
+    <script type="text/javascript" src="avscript.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+
+            /* Animated gradient background */
+            background: linear-gradient(-45deg, #1a1f3b, #2d3570, #4856e0, #6f7aff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh); opacity: 0; }
+            to { transform: translateY(-10vh); opacity: 1; }
+        }
+
+        /* Page Heading */
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 38px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            z-index: 1;
+            position: relative;
+        }
+
+        /* Table styling */
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        th {
+            background: rgba(0,0,0,0.4);
+            font-size: 18px;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Glows (optional floating soft lights behind table) */
+        .glow {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            filter: blur(150px);
+            opacity: 0.45;
+            transition: transform 0.15s ease-out;
+            z-index: 0;
+        }
+
+        .glow:nth-child(1) { background: #6f7aff; top: 5%; left: 10%; }
+        .glow:nth-child(2) { background: #3b8dff; bottom: 5%; right: 15%; }
+
+        @media (max-width: 900px) {
+            table { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating glows -->
+    <div class="glow"></div>
+    <div class="glow"></div>
+
+    <!-- Page Heading -->
+    <h1>List of Available Courses</h1>
+
+    <!-- Table -->
+    <table align="center">
+        <thead>
+            <tr>
+                <th>Course Id</th>
+                <th>Course Name</th>
+                <th>Trainer</th>
+                <th>Duration (Weeks)</th>
+            </tr>
+        </thead>
+        <tbody align="center" id="Availabletable"></tbody>
+    </table>
+
+    <!-- Floating particles -->
+    <script>
+        for (let i = 0; i < 35; i++) {
+            let p = document.createElement("div");
+            p.classList.add("particle");
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.width = p.style.height = 4 + Math.random() * 6 + "px";
+            p.style.animationDuration = 6 + Math.random() * 6 + "s";
+            document.body.appendChild(p);
+        }
+
+        // Glows follow cursor subtly
+        const glows = document.querySelectorAll(".glow");
+        document.addEventListener("mousemove", (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            glows[0].style.transform = `translate(${x}px, ${y}px)`;
+            glows[1].style.transform = `translate(${-x}px, ${-y}px)`;
+        });
+
+        // Initialize table on page load
+        window.onload = function() {
+            showCourses(); // Your existing JS function from avscript.js
+        };
+    </script>
+</body>
+</html>
